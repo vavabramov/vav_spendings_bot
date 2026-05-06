@@ -11,10 +11,4 @@ class UserCreate(BaseModel):
 
 
 class UserResponse(BaseModel):
-    id: str
-    user_id: str
-    user_name: str
-    nickname: str
-    source: str
-    phone_number: Optional[str] = None
-    currency: str
+    message: str

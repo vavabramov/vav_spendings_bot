@@ -5,8 +5,8 @@ import hashlib
 
 current_time = datetime.now(timezone.utc)
 
-# def get_user_by_external_id(db: Session, external_id: str):
-#     return db.query(User).filter(User.external_id == external_id).first()
+def get_user_by_external_id(db: Session, user_id: str):
+    return db.query(User).filter(User.user_id == user_id).first()
 
 
 def user_id_generator(current_time:str, user_name:str) -> str:
@@ -19,16 +19,8 @@ def user_id_generator(current_time:str, user_name:str) -> str:
 def create_user_in_db(db: Session, user):
     global current_time
 
-    new_user = {
-        "created_date": current_time,
-        "id": user_id_generator(current_time, user.user_name),
-        "user_id": user.user_id,
-        "user_name": user.user_name,
-        "nickname": user.nickname,
-        "source": user.source,
-        "phone_number": user.phone_number,
-        "currency": user.currency
-    }
+    if get_user_by_external_id(db, user.user_id):
+        return {'message': 'User Exists'}
 
     db_user = User(
         created_date = current_time,
@@ -45,5 +37,5 @@ def create_user_in_db(db: Session, user):
     db.commit()
     db.refresh(db_user)
 
-    return new_user
+    return {'message': 'User Created Successfully'}
 
