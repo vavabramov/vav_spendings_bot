@@ -22,9 +22,10 @@ def create_user_in_db(db: Session, user):
     if get_user_by_external_id(db, user.user_id):
         return {'message': 'User Exists'}
 
+    internal_user_id = user_id_generator(current_time, user.user_name)
     db_user = User(
         created_date = current_time,
-        id = user_id_generator(current_time, user.user_name),
+        id = internal_user_id,
         user_id = user.user_id,
         user_name = user.user_name,
         nickname = user.nickname,
@@ -37,5 +38,5 @@ def create_user_in_db(db: Session, user):
     db.commit()
     db.refresh(db_user)
 
-    return {'message': 'User Created Successfully'}
+    return {'message': f'User {internal_user_id} Created Successfully'}
 

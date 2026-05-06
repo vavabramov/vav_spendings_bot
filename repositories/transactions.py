@@ -9,6 +9,14 @@ def get_trx_by_id(db: Session, id: str):
     return db.query(Transaction).filter(Transaction.id == id).first()
 
 
+def delete_trx_by_id(db: Session, trx):
+    trx = db.query(Transaction).filter(Transaction.id == trx.id).first()
+    if trx:
+        db.delete(trx)
+        db.commit()
+    return {'message': f'Transaction {trx.id} Deleted Successfully'}
+
+
 def trx_id_generator(current_time:str, user_id:str) -> str:
     raw_trx_id = f"{user_id}|{current_time.isoformat()}"
     raw_hash = hashlib.sha256(raw_trx_id.encode()).hexdigest()
@@ -22,9 +30,10 @@ def create_transaction_in_db(db: Session, trx):
     if get_trx_by_id(db, trx.user_id):
         return {'message': 'Transaction Exists'}
 
+    trx_id = trx_id_generator(current_time, trx.user_id)
     db_trx = Transaction(
         created_date = current_time,
-        id = trx_id_generator(current_time, trx.user_id),
+        id = trx_id,
         user_id = trx.user_id,
         amount = trx.amount,
         direction = trx.direction,
@@ -37,5 +46,5 @@ def create_transaction_in_db(db: Session, trx):
     db.commit()
     db.refresh(db_trx)
 
-    return {'message': 'Transaction Registered Successfully'}
+    return {'message': f'Transaction {trx_id} Registered Successfully'}
 

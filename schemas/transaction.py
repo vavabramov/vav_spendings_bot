@@ -12,3 +12,6 @@ class TransactionCreate(BaseModel):
 
 class TransactionResponse(BaseModel):
     message: str
+
+class TransactionDelete(BaseModel):
+    id: str

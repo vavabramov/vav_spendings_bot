@@ -14,6 +14,6 @@ def get_db():
         db.close()
 
 
-@router.post("/", response_model=UserResponse)
+@router.post("/create", response_model=UserResponse)
 def register_user(user: UserCreate, db: Session = Depends(get_db)):
     return create_user(db, user)
