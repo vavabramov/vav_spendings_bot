@@ -1,4 +1,3 @@
-from repositories.users import register_user
 from sqlalchemy.orm import Session
 from repositories.users import create_user_in_db
 

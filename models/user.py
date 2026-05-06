@@ -6,7 +6,7 @@ class User(Base):
     __tablename__ = data_base_tables['users']
 
     created_date = Column(DateTime(timezone=True), nullable=False)
-    id = Column(Integer, primary_key=True, index=True)
+    id = Column(String, unique=True, primary_key=True, index=True)
     user_id = Column(String, unique=True, index=True, nullable=True)
     user_name = Column(String, nullable=True)
     nickname = Column(String, nullable=True)
